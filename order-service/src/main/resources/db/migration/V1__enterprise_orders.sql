@@ -1,0 +1,8 @@
+CREATE TABLE customers (id BIGINT PRIMARY KEY, full_name VARCHAR(120) NOT NULL, email VARCHAR(160) NOT NULL UNIQUE);
+CREATE TABLE products (id BIGINT PRIMARY KEY, name VARCHAR(160) NOT NULL, brand VARCHAR(80) NOT NULL, unit_price DECIMAL(10,2) NOT NULL);
+CREATE TABLE orders (id BIGINT PRIMARY KEY, customer_id BIGINT NOT NULL, ordered_at DATE NOT NULL, status VARCHAR(30) NOT NULL, CONSTRAINT fk_order_customer FOREIGN KEY (customer_id) REFERENCES customers(id));
+CREATE TABLE order_items (id BIGINT PRIMARY KEY, order_id BIGINT NOT NULL, product_id BIGINT NOT NULL, quantity INT NOT NULL, unit_price DECIMAL(10,2) NOT NULL, CONSTRAINT fk_item_order FOREIGN KEY (order_id) REFERENCES orders(id), CONSTRAINT fk_item_product FOREIGN KEY (product_id) REFERENCES products(id));
+INSERT INTO customers VALUES (101,'Amina Hassan','amina@example.test'),(102,'Bekele Tadesse','bekele@example.test'),(103,'Chaltu Dinsa','chaltu@example.test'),(104,'Dawit Kassa','dawit@example.test'),(105,'Eden Tesfaye','eden@example.test');
+INSERT INTO products VALUES (29,'Galaxy S24','Samsung',899.00),(30,'ThinkPad X1','Lenovo',1399.00),(31,'iPad Air','Apple',599.00),(32,'WH-1000XM5','Sony',349.00);
+INSERT INTO orders VALUES (1001,101,'2026-01-08','COMPLETED'),(1002,101,'2026-02-10','COMPLETED'),(1003,101,'2026-03-04','SHIPPED'),(1004,102,'2026-01-19','COMPLETED'),(1005,102,'2026-03-02','PROCESSING'),(1006,103,'2026-02-22','COMPLETED'),(1007,104,'2026-03-11','SHIPPED');
+INSERT INTO order_items VALUES (1,1001,30,1,1399.00),(2,1002,32,1,349.00),(3,1003,31,2,599.00),(4,1004,29,1,899.00),(5,1005,32,2,349.00),(6,1006,29,1,899.00),(7,1007,31,1,599.00);

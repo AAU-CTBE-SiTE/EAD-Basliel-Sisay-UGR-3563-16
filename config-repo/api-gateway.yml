@@ -1,0 +1,16 @@
+server.port: 8080
+spring:
+  cloud:
+    gateway:
+      server:
+        webflux:
+          routes:
+            - id: customer-service
+              uri: lb://customer-service
+              predicates: [ Path=/api/customers/** ]
+            - id: order-service
+              uri: lb://order-service
+              predicates: [ Path=/api/orders/** ]
+            - id: ai-qa-service
+              uri: lb://ai-qa-service
+              predicates: [ Path=/api/ai/** ]

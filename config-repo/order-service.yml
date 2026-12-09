@@ -1,0 +1,8 @@
+server.port: 8082
+spring:
+  datasource:
+    url: ${MYSQL_URL:jdbc:mysql://localhost:3306/enterprise_orders}
+    username: ${MYSQL_USER:enterprise}
+    password: ${MYSQL_PASSWORD:enterprise_demo_only}
+  flyway.enabled: true
+  jpa.hibernate.ddl-auto: validate

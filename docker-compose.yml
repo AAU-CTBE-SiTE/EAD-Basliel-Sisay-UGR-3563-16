@@ -1,0 +1,17 @@
+services:
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: enterprise_orders
+      MYSQL_USER: enterprise
+      MYSQL_PASSWORD: enterprise_demo_only
+      MYSQL_ROOT_PASSWORD: root_demo_only
+    ports: ["3306:3306"]
+    volumes: [mysql-data:/var/lib/mysql]
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-proot_demo_only"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+volumes:
+  mysql-data:

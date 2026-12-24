@@ -2,8 +2,8 @@ package com.site.springai;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.http.MediaType;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
@@ -31,7 +31,7 @@ class ChatControllerTests {
 		mockMvc.perform(post("/api/chat")
 				.contentType(MediaType.APPLICATION_JSON)
 				.content("{\"message\":\"Say hello\"}"))
-			.status().isOk()
+			.andExpect(status().isOk())
 			.andExpect(jsonPath("$.answer").value("Hello!"));
 
 		verify(chatService).chat("Say hello");
@@ -42,6 +42,6 @@ class ChatControllerTests {
 		mockMvc.perform(post("/api/chat")
 				.contentType(MediaType.APPLICATION_JSON)
 				.content("{\"message\":\"  \"}"))
-			.status().isBadRequest();
+			.andExpect(status().isBadRequest());
 	}
 }
